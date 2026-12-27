@@ -12,22 +12,23 @@ return {
     },
     {
         "folke/tokyonight.nvim",
-        lazy = true,
-        opts = {
-            style = "night",
-        },
-    },
-    {
-        "loctvl842/monokai-pro.nvim",
         lazy = false,
         priority = 1000,
         opts = {
-            filter = "machine",
+            -- "night" matches Noctalia's Tokyo-Night palette (bg #1a1b26)
+            style = "night",
         },
         config = function(_, opts)
-            require("monokai-pro").setup(opts)
-            vim.cmd.colorscheme("monokai-pro")
-        end
+            require("tokyonight").setup(opts)
+            vim.cmd.colorscheme("tokyonight")
+        end,
+    },
+    {
+        "loctvl842/monokai-pro.nvim",
+        lazy = true,
+        opts = {
+            filter = "machine",
+        },
     },
     {
         "nvim-lualine/lualine.nvim",
@@ -36,7 +37,7 @@ return {
         },
         opts = {
             options = {
-                theme = "monokai-pro",
+                theme = "tokyonight",
             },
         }
     },
